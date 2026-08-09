@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "PEPEPOW Game Platform",
-  description: "Six lightweight PEPEPOW browser games for phone and desktop.",
+  description: "Seven lightweight PEPEPOW browser games for phone and desktop.",
   other: {
     "codex-preview": "development",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/brand/pepepow-symbol.png",
+    shortcut: "/brand/pepepow-symbol.png",
   },
 };
 

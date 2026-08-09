@@ -7,7 +7,7 @@ export default function Home() {
     <main>
       <nav className="nav" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="PEPEPOW Arcade home">
-          <img className="brand-logo" src="/brand/pepepow-logo.webp" alt="" width="512" height="512" />
+          <img className="brand-logo" src="/brand/pepepow-symbol.png" alt="" width="256" height="256" />
           <span>PEPEPOW <b>ARCADE</b></span>
         </a>
         <div className="nav-links">
@@ -20,10 +20,10 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> PEPEPOW GAME PLATFORM · 6 PLAYABLE GAMES</div>
+          <div className="eyebrow"><i /> PEPEPOW GAME PLATFORM · 7 PLAYABLE GAMES</div>
           <h1>PEPEPOW<br/><span>ARCADE</span></h1>
           <p className="hero-lede">
-            Six lightweight browser games for phone and desktop. Start playing instantly — no install, login or wallet required.
+            Seven lightweight browser games for phone and desktop. Start playing instantly — no install, login or wallet required.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#play">Play now <Arrow /></a>
@@ -33,7 +33,7 @@ export default function Home() {
         <div className="hero-art" aria-label="PEPEPOW miner overlooking a proof-of-work city">
           <img src="/brand/pepepow-miner-city.webp" alt="PEPEPOW miner in a futuristic proof-of-work city" width="1600" height="900" />
           <div className="hero-art-badge">
-            <img src="/brand/pepepow-logo.webp" alt="" width="512" height="512" />
+            <img src="/brand/pepepow-symbol.png" alt="" width="256" height="256" />
             <span><small>PEPEPOW</small><strong>Game Platform</strong></span>
           </div>
         </div>
