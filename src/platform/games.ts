@@ -4,7 +4,8 @@ export type GameSlug =
   | "plant-defense"
   | "idle-pet-mining"
   | "blockscape-3d"
-  | "node-tactics";
+  | "node-tactics"
+  | "block-drop";
 
 export type GameDefinition = {
   slug: GameSlug;
@@ -21,4 +22,5 @@ export const games: readonly GameDefinition[] = [
   { slug: "idle-pet-mining", title: "Idle Pet & Mining", version: "0.1", status: "playable", persistence: "local" },
   { slug: "blockscape-3d", title: "BLOCKSCAPE 3D", version: "0.1", status: "playable", persistence: "local" },
   { slug: "node-tactics", title: "NODE TACTICS", version: "0.2", status: "playable", persistence: "local" },
+  { slug: "block-drop", title: "PEPEPOW BLOCK DROP", version: "1.0", status: "playable", persistence: "local" },
 ] as const;

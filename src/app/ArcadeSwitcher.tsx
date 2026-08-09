@@ -7,6 +7,7 @@ import PlantDefenseGame from "@/games/plant-defense/PlantDefenseGame";
 import IdlePetMiningGame from "@/games/idle-pet-mining/IdlePetMiningGame";
 import ExplorationGame from "@/games/blockscape-3d/ExplorationGame";
 import CardBattlerGame from "@/games/node-tactics/CardBattlerGame";
+import BlockDropGame from "@/games/block-drop/BlockDropGame";
 
 const games = [
   { id: "01", hash: "play-game", title: "Auto-Shooting Runner", short: "Runner", genre: "ACTION", time: "ENDLESS", controls: "WASD · ARROWS · DRAG", component: <RunnerGame /> },
@@ -15,6 +16,7 @@ const games = [
   { id: "04", hash: "play-idle-pet", title: "Idle Pet & Mining", short: "Pet & Mine", genre: "IDLE", time: "OPEN ENDED", controls: "TAP / CLICK", component: <IdlePetMiningGame /> },
   { id: "05", hash: "play-3d-world", title: "Blockscape 3D", short: "Blockscape", genre: "EXPLORE", time: "5–10 MIN", controls: "WASD · ARROWS", component: <ExplorationGame /> },
   { id: "06", hash: "play-card-battler", title: "Node Tactics", short: "Tactics", genre: "TACTICAL ROGUELITE", time: "8–15 MIN", controls: "TAP / CLICK", component: <CardBattlerGame /> },
+  { id: "07", hash: "play-block-drop", title: "PEPEPOW Block Drop", short: "Block Drop", genre: "PUZZLE", time: "ENDLESS", controls: "KEYS · SWIPE · TAP", component: <BlockDropGame /> },
 ] as const;
 
 const descriptions: Record<string, string> = {
@@ -24,6 +26,7 @@ const descriptions: Record<string, string> = {
   "04": "Mine HASH and raise Glowtail, an original luminous cave pet that grows, changes gear, wanders and reacts as it levels. Upgrade the fictional rig, unlock short expeditions and collect finds; progress saves on this device.",
   "05": "Explore five distinct PEPEPOW zones in an endless run. Recover relics, evade three ghost types, use Pulse Cores and choose an upgrade after every Node Gate.",
   "06": "Build the network. Break the enemy chain. Spend 3 AP to deploy, move, attack and control linked Nodes across six changing objectives, then shape a new build with roguelite upgrades.",
+  "07": "Stack classic falling blocks in Classic Mode or stay at Level 1 in Relax Mode, where animated bombs clear a 3×3 blast area and the three columns above it. Play with keyboard, touch gestures or mobile controls.",
 };
 
 export default function ArcadeSwitcher() {
@@ -69,7 +72,7 @@ export default function ArcadeSwitcher() {
   return (
     <section className="arcade-stage section" id="play" aria-label="PEPEPOW Arcade player">
       <div className="arcade-switcher">
-        <div className="arcade-switcher-label"><span>NOW PLAYING</span><strong>{game.id} / 06</strong></div>
+        <div className="arcade-switcher-label"><span>NOW PLAYING</span><strong>{game.id} / 07</strong></div>
         <div className="arcade-tabs" role="tablist" aria-label="Choose a game">
           {games.map((entry, index) => (
             <button

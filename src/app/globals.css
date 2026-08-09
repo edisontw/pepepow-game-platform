@@ -945,3 +945,27 @@ footer a{font-size:10px;text-decoration:underline;text-underline-offset:3px}
   .explore-controls{grid-template-columns:1fr auto;gap:8px;padding:10px}.explore-pad{justify-content:flex-start}.explore-pad button{width:50px}.explore-fire{min-width:82px;height:46px}.explore-controls p,.explore-controls>b{grid-column:1/-1}.explore-controls p{text-align:center}.explore-controls>b{text-align:center;max-width:none}
   .explore-upgrades{grid-template-columns:1fr;gap:6px;max-width:270px}.explore-upgrades button{min-height:62px;display:grid;grid-template-columns:35px 1fr;text-align:left;padding:8px 10px}.explore-upgrades button>b{grid-row:1/3}.explore-upgrades button>strong,.explore-upgrades button>small{text-align:left}.explore-overlay{justify-content:flex-start;overflow:auto;padding-top:35px}.explore-overlay h3{margin:12px 0}.explore-overlay p{margin-bottom:12px}
 }
+
+/* Game 07 — PEPEPOW Block Drop */
+.blockdrop-shell{max-width:900px;margin:0 auto;background:#050913;color:#f3f6ff;border:2px solid #111;box-shadow:15px 15px 0 #baff00;line-height:normal;position:relative;overflow:hidden}
+.blockdrop-topbar{height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #31425c;background:#09101e}
+.blockdrop-topbar>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.blockdrop-topbar small{font:8px monospace;letter-spacing:.13em;color:#7d8ca5}
+.blockdrop-topbar strong{font-size:18px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blockdrop-actions{display:flex;align-items:center;gap:7px}
+.blockdrop-actions a,.blockdrop-actions button{height:36px;border:1px solid #526985;background:transparent;color:#baff00;display:grid;place-items:center;font:900 8px monospace;cursor:pointer}
+.blockdrop-actions a{padding:0 11px;letter-spacing:.05em}
+.blockdrop-actions button{width:38px;font-size:20px}
+.blockdrop-actions a:hover,.blockdrop-actions button:hover{background:#baff00;color:#111}
+.blockdrop-embed{width:100%;height:880px;background:#020712}
+.blockdrop-embed iframe{display:block;width:100%;height:100%;border:0;background:#020712}
+.blockdrop-shell:fullscreen,.blockdrop-shell.is-immersive{position:fixed;z-index:10000;left:var(--game-viewport-left,0);top:var(--game-viewport-top,0);width:var(--game-viewport-width,100dvw);height:var(--game-viewport-height,100dvh);max-width:none;margin:0;border:0;box-shadow:none;display:grid;grid-template-rows:62px minmax(0,1fr)}
+.blockdrop-shell:fullscreen{position:fixed;inset:0;width:100%;height:100%}
+.blockdrop-shell:fullscreen .blockdrop-embed,.blockdrop-shell.is-immersive .blockdrop-embed{height:100%;min-height:0}
+.blockdrop-shell::backdrop{background:#020712}
+@media(max-width:900px){.blockdrop-shell{box-shadow:8px 8px 0 #baff00}.blockdrop-embed{height:790px}}
+@media(max-width:560px){.blockdrop-topbar{height:54px;padding:0 9px}.blockdrop-topbar strong{font-size:14px}.blockdrop-actions a{padding:0 8px;font-size:7px}.blockdrop-embed{height:760px}.blockdrop-shell:fullscreen,.blockdrop-shell.is-immersive{grid-template-rows:54px minmax(0,1fr)}}
+@media(max-height:560px){.blockdrop-shell:fullscreen,.blockdrop-shell.is-immersive{grid-template-rows:46px minmax(0,1fr)}.blockdrop-shell:fullscreen .blockdrop-topbar,.blockdrop-shell.is-immersive .blockdrop-topbar{height:46px}}
+
+/* Seven-game desktop selector; mobile keeps the existing horizontal scroller. */
+@media(min-width:901px){.arcade-tabs{grid-template-columns:repeat(7,1fr)}}
