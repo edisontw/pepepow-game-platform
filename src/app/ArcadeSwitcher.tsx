@@ -8,15 +8,16 @@ import IdlePetMiningGame from "@/games/idle-pet-mining/IdlePetMiningGame";
 import ExplorationGame from "@/games/blockscape-3d/ExplorationGame";
 import CardBattlerGame from "@/games/node-tactics/CardBattlerGame";
 import BlockDropGame from "@/games/block-drop/BlockDropGame";
+import { trackGameLaunch } from "@/lib/analytics";
 
 const games = [
-  { id: "01", hash: "play-game", title: "Auto-Shooting Runner", short: "Runner", genre: "ACTION", time: "ENDLESS", controls: "WASD · ARROWS · DRAG", component: <RunnerGame /> },
-  { id: "02", hash: "play-pet-match", title: "Pet Matching", short: "Pet Match", genre: "PUZZLE", time: "ENDLESS", controls: "TAP / CLICK", component: <PetMatchingGame /> },
-  { id: "03", hash: "play-plant-defense", title: "Plant Defense", short: "Defense", genre: "STRATEGY", time: "ENDLESS", controls: "TAP / CLICK", component: <PlantDefenseGame /> },
-  { id: "04", hash: "play-idle-pet", title: "Idle Pet & Mining", short: "Pet & Mine", genre: "IDLE", time: "OPEN ENDED", controls: "TAP / CLICK", component: <IdlePetMiningGame /> },
-  { id: "05", hash: "play-3d-world", title: "Blockscape 3D", short: "Blockscape", genre: "EXPLORE", time: "5–10 MIN", controls: "WASD · ARROWS", component: <ExplorationGame /> },
-  { id: "06", hash: "play-card-battler", title: "Node Tactics", short: "Tactics", genre: "TACTICAL ROGUELITE", time: "8–15 MIN", controls: "TAP / CLICK", component: <CardBattlerGame /> },
-  { id: "07", hash: "play-block-drop", title: "PEPEPOW Block Drop", short: "Block Drop", genre: "PUZZLE", time: "ENDLESS", controls: "KEYS · SWIPE · TAP", component: <BlockDropGame /> },
+  { id: "01", analyticsName: "auto_shooting_runner", hash: "play-game", title: "Auto-Shooting Runner", short: "Runner", genre: "ACTION", time: "ENDLESS", controls: "WASD · ARROWS · DRAG", component: <RunnerGame /> },
+  { id: "02", analyticsName: "pet_matching", hash: "play-pet-match", title: "Pet Matching", short: "Pet Match", genre: "PUZZLE", time: "ENDLESS", controls: "TAP / CLICK", component: <PetMatchingGame /> },
+  { id: "03", analyticsName: "plant_defense", hash: "play-plant-defense", title: "Plant Defense", short: "Defense", genre: "STRATEGY", time: "ENDLESS", controls: "TAP / CLICK", component: <PlantDefenseGame /> },
+  { id: "04", analyticsName: "idle_pet_mining", hash: "play-idle-pet", title: "Idle Pet & Mining", short: "Pet & Mine", genre: "IDLE", time: "OPEN ENDED", controls: "TAP / CLICK", component: <IdlePetMiningGame /> },
+  { id: "05", analyticsName: "blockscape_3d", hash: "play-3d-world", title: "Blockscape 3D", short: "Blockscape", genre: "EXPLORE", time: "5–10 MIN", controls: "WASD · ARROWS", component: <ExplorationGame /> },
+  { id: "06", analyticsName: "node_tactics", hash: "play-card-battler", title: "Node Tactics", short: "Tactics", genre: "TACTICAL ROGUELITE", time: "8–15 MIN", controls: "TAP / CLICK", component: <CardBattlerGame /> },
+  { id: "07", analyticsName: "pepepow_block_drop", hash: "play-block-drop", title: "PEPEPOW Block Drop", short: "Block Drop", genre: "PUZZLE", time: "ENDLESS", controls: "KEYS · SWIPE · TAP", component: <BlockDropGame /> },
 ] as const;
 
 const descriptions: Record<string, string> = {
@@ -35,7 +36,10 @@ export default function ArcadeSwitcher() {
 
   const selectGame = useCallback((index: number, updateHash = true) => {
     setActive(index);
-    if (updateHash) history.replaceState(null, "", `#${games[index].hash}`);
+    if (updateHash) {
+      history.replaceState(null, "", `#${games[index].hash}`);
+      trackGameLaunch(games[index].analyticsName, window.location.hostname);
+    }
     requestAnimationFrame(() => {
       document.getElementById("play")?.scrollIntoView({ behavior: "smooth", block: "start" });
       document.getElementById(`arcade-tab-${games[index].id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
