@@ -20,10 +20,10 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> PEPEPOW GAME PLATFORM · 7 PLAYABLE GAMES</div>
+          <div className="eyebrow"><i /> PEPEPOW GAME PLATFORM · 8 PLAYABLE GAMES</div>
           <h1>PEPEPOW<br/><span>ARCADE</span></h1>
           <p className="hero-lede">
-            Seven lightweight browser games for phone and desktop. Start playing instantly — no install, login or wallet required.
+            Eight lightweight browser games for phone and desktop. Start playing instantly — no install, login or wallet required.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#play">Play now <Arrow /></a>

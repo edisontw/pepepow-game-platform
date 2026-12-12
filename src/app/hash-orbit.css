@@ -1,0 +1,21 @@
+/* Game 08 — HASH ORBIT: Gravity Run */
+@media(min-width:901px){.arcade-tabs{grid-template-columns:repeat(8,1fr)}}
+.hashorbit-shell{max-width:900px;margin:0 auto;background:#050913;color:#f3f6ff;border:2px solid #111;box-shadow:15px 15px 0 #63e7ff;line-height:normal;position:relative;overflow:hidden}
+.hashorbit-topbar{height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #31425c;background:#09101e}
+.hashorbit-topbar>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hashorbit-topbar small{font:8px monospace;letter-spacing:.13em;color:#7d8ca5}
+.hashorbit-topbar strong{font-size:18px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hashorbit-actions{display:flex;align-items:center;gap:7px}
+.hashorbit-actions a,.hashorbit-actions button{height:36px;border:1px solid #526985;background:transparent;color:#63e7ff;display:grid;place-items:center;font:900 8px monospace;cursor:pointer}
+.hashorbit-actions a{padding:0 11px;letter-spacing:.05em}
+.hashorbit-actions button{width:38px;font-size:20px}
+.hashorbit-actions a:hover,.hashorbit-actions button:hover{background:#63e7ff;color:#07101d}
+.hashorbit-embed{width:100%;height:790px;background:#050913}
+.hashorbit-embed iframe{display:block;width:100%;height:100%;border:0;background:#050913}
+.hashorbit-shell:fullscreen,.hashorbit-shell.is-immersive{position:fixed;z-index:10000;left:var(--game-viewport-left,0);top:var(--game-viewport-top,0);width:var(--game-viewport-width,100dvw);height:var(--game-viewport-height,100dvh);max-width:none;margin:0;border:0;box-shadow:none;display:grid;grid-template-rows:62px minmax(0,1fr)}
+.hashorbit-shell:fullscreen{position:fixed;inset:0;width:100%;height:100%}
+.hashorbit-shell:fullscreen .hashorbit-embed,.hashorbit-shell.is-immersive .hashorbit-embed{height:100%;min-height:0}
+.hashorbit-shell::backdrop{background:#020712}
+@media(max-width:900px){.hashorbit-shell{box-shadow:8px 8px 0 #63e7ff}.hashorbit-embed{height:740px}}
+@media(max-width:560px){.hashorbit-topbar{height:54px;padding:0 9px}.hashorbit-topbar strong{font-size:14px}.hashorbit-actions a{padding:0 8px;font-size:7px}.hashorbit-embed{height:700px}.hashorbit-shell:fullscreen,.hashorbit-shell.is-immersive{grid-template-rows:54px minmax(0,1fr)}}
+@media(max-height:560px){.hashorbit-shell:fullscreen,.hashorbit-shell.is-immersive{grid-template-rows:46px minmax(0,1fr)}.hashorbit-shell:fullscreen .hashorbit-topbar,.hashorbit-shell.is-immersive .hashorbit-topbar{height:46px}}

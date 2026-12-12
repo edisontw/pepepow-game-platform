@@ -6,7 +6,7 @@ An open-source, mobile-first browser arcade for the PEPEPOW ecosystem.
 
 ## Current status
 
-The first seven games are now playable and the public front page is intentionally simple: choose a game and start playing. No login, wallet or payment is required.
+The first eight games are now playable and the public front page is intentionally simple: choose a game and start playing. No login, wallet or payment is required.
 
 1. **Auto-Shooting Runner** — 2D movement, auto-fire action, weapon leveling, responsive fullscreen, three mini-bosses, a final boss, level summaries and endlessly harder stages.
 2. **Pet Matching** — an endless miner-matching puzzle with rising difficulty, hints, reshuffles, music, and one +30 second continue per run.
@@ -15,8 +15,9 @@ The first seven games are now playable and the public front page is intentionall
 5. **BLOCKSCAPE 3D** — first-person exploration across multiple zones with relics, ghosts, close-range combat, upgrades, a minimap and touch controls.
 6. **NODE TACTICS** — a lightweight tactical roguelite built around 3 AP turns, node control, enemy intent, cards, upgrades and stronger AI pressure.
 7. **PEPEPOW BLOCK DROP** — classic falling-block play plus a Level 1 Relax Mode with animated bombs, keyboard controls and mobile gestures.
+8. **HASH ORBIT: Gravity Run** — slingshot a miner pod through six gravity-bending sectors, collect HASH shards, avoid comets and reach each exit gate.
 
-All seven games remain browser-first and off-chain. PEPEPOW integration is optional future work and should not be required for core gameplay.
+All eight games remain browser-first and off-chain. PEPEPOW integration is optional future work and should not be required for core gameplay.
 
 Live platform: https://pepepow-game-platform.edisonhuang.chatgpt.site/
 
@@ -38,14 +39,16 @@ pepepow-game-platform/
 │   │   ├── idle-pet-mining/
 │   │   ├── blockscape-3d/
 │   │   ├── node-tactics/
-│   │   └── block-drop/
+│   │   ├── block-drop/
+│   │   └── hash-orbit/
 │   ├── platform/                    # Cross-game registry/contracts
 │   └── server/
 │       ├── blockchain/
 │       │   └── providers/           # Light API and local wallet RPC adapters
 │       └── db/                      # Persistence contracts/adapters
 ├── public/
-│   └── games/runner/                # Static Runner served by Next.js
+│   ├── games/runner/                # Static Runner served by Next.js
+│   └── games/hash-orbit/            # Static gravity game served by Next.js
 ├── standalone/
 │   └── runner/                      # Independently hostable Runner
 ├── docs/
@@ -99,7 +102,7 @@ Only server code may call these providers. The browser should use application en
 
 ## Database direction
 
-No database dependency is required for the seven current games. Repository contracts now define the boundary for future scores and payment records.
+No database dependency is required for the eight current games. Repository contracts now define the boundary for future scores and payment records.
 
 For the first server-backed release, prefer SQLite when running on one persistent host. Move to PostgreSQL only when multi-instance deployment, higher write concurrency or operational needs justify it. Game code should not care which adapter is selected.
 

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import GoogleAnalytics from "./GoogleAnalytics";
 import "./globals.css";
 import "./fullscreen.css";
+import "./hash-orbit.css";
 
 
 const geistSans = Geist({
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "PEPEPOW Game Platform",
-  description: "Seven lightweight PEPEPOW browser games for phone and desktop.",
+  description: "Eight lightweight PEPEPOW browser games for phone and desktop.",
   other: {
     "codex-preview": "development",
   },
