@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="Escort the mining convoy, build your loadout, and bring the ore home through hostile territory.">
+  <title>Hash Rush: Mining Convoy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307110d'/%3E%3Cpath d='M15 16h34l-6 11H21z' fill='%23ffd24a'/%3E%3Cpath d='m38 23 9 9-6 6-4-4-15 15-7-7 15-15-4-4 6-6z' fill='%236ee7d8' stroke='%23fff4bd' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="gameShell" aria-label="Hash Rush game">
+    <canvas id="game" aria-label="Mining convoy battlefield"></canvas>
+
+    <section id="hud" aria-live="polite">
+      <div class="brand"><img src="./assets/pepepow-symbol.webp" alt="PEPEPOW"><span>HASH RUSH</span><small>MINING CONVOY</small></div>
+      <div class="convoy-panel">
+        <div class="stat-row"><span>CONVOY INTEGRITY</span><strong id="rigText">100%</strong></div>
+        <div class="bar integrity"><i id="rigBar"></i></div>
+        <div class="bar shield"><i id="shieldBar"></i></div>
+        <div class="route-track" aria-label="Extraction progress"><i id="routeFill"></i><b style="left:12%"></b><b style="left:30%"></b><b style="left:50%"></b><b style="left:70%"></b><b style="left:82%"></b></div>
+      </div>
+      <div class="run-panel">
+        <div><span>SECTOR</span><b id="sectorText">1 / 4</b></div>
+        <div><span>ZONE</span><b id="biomeText">FRONTIER</b></div>
+        <div><span>THREAT</span><b id="threatText">LOW</b></div>
+        <div><span>ROUTE</span><b id="progressText">0%</b></div>
+        <div><span>ORE</span><b id="oreText">0</b></div>
+      </div>
+      <div class="player-panel">
+        <span>MINER Lv.<b id="levelText">1</b></span>
+        <div class="bar health"><i id="playerBar"></i></div>
+        <div class="bar xp"><i id="xpBar"></i></div>
+        <small id="buildText">ARC PICK</small>
+      </div>
+      <button id="pauseButton" class="icon-button" aria-label="Pause">Ⅱ</button>
+      <button id="soundButton" class="icon-button" aria-label="Toggle sound and music">♪</button>
+      <div id="missionCallout"><b>ESCORT THE CONVOY</b><span>Move near threats to auto-attack. Keep the convoy alive until extraction.</span></div>
+      <div id="bossBar" hidden><span>BURROW KING</span><div class="bar"><i></i></div></div>
+      <div id="comboBadge"><span>ESCORT COMBO</span><b id="comboText">×1.0</b></div>
+      <div id="activeHint"><kbd>SPACE</kbd><span>FROST NOVA</span><b id="cooldownText">READY</b><i id="cooldownRing"></i></div>
+    </section>
+
+    <section id="startScreen" class="screen visible">
+      <div class="start-card">
+        <div class="heroMiner"></div>
+        <p class="eyebrow">PEPEPOW FIELD OPERATION</p>
+        <h1>HASH <em>RUSH</em></h1>
+        <h2>MINING CONVOY</h2>
+        <p class="brief">Guard the crystal hauler through four sectors. Cast Frost Nova to freeze nearby enemies. Attacks and emergency pulses fire automatically.</p>
+        <div class="controls"><span><kbd>WASD</kbd> Move</span><span><kbd>SPACE</kbd> Frost Nova</span><span>Touch: joystick + Nova</span><span>♪ Music starts with the run</span></div>
+        <button id="startButton" class="primary">START ESCORT</button>
+        <p class="seed">RUN SEED <span id="seedText"></span></p>
+      </div>
+    </section>
+
+    <section id="choiceScreen" class="screen" aria-label="Choice">
+      <div class="choice-wrap">
+        <p class="eyebrow" id="choiceEyebrow">ROUTE DECISION</p>
+        <h2 id="choiceTitle">A fork in the route</h2>
+        <p id="choicePrompt">Choose the convoy's next sector</p>
+        <div id="choiceCards" class="choice-cards"></div>
+        <p class="choice-timer">AUTO-PICK IN <b id="choiceTimer">6</b></p>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen">
+      <div class="modal-card"><p class="eyebrow">FIELD HOLD</p><h2>Mission paused</h2><button id="resumeButton" class="primary">RESUME ESCORT</button><button id="restartPauseButton" class="secondary">RESTART RUN</button></div>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="modal-card end-card"><p class="eyebrow" id="endEyebrow">MISSION COMPLETE</p><h2 id="endTitle">Extraction complete</h2><p id="endCopy"></p><div class="results"><div><span>ORE MINED</span><b id="resultOre">0</b></div><div><span>FINAL SCORE</span><b id="resultScore">0</b></div><div><span>LOADOUT</span><b id="resultBuild">ARC PICK</b></div></div><button id="restartButton" class="primary">RUN IT BACK</button></div>
+    </section>
+
+    <div id="toast" role="status"></div>
+    <div id="mobileControls">
+      <div id="joystick" aria-label="Virtual joystick"><i></i></div>
+      <button id="abilityButton" aria-label="Cast Frost Nova"><b>❄</b><span>NOVA</span></button>
+    </div>
+  </main>
+  <audio id="backgroundMusic" src="./assets/Extraction_Perimeter.mp3" loop preload="none"></audio>
+  <script src="./game.js"></script>
+</body>
+</html>

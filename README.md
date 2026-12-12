@@ -6,7 +6,7 @@ An open-source, mobile-first browser arcade for the PEPEPOW ecosystem.
 
 ## Current status
 
-The first eight games are now playable and the public front page is intentionally simple: choose a game and start playing. No login, wallet or payment is required.
+The first nine games are now playable and the public front page is intentionally simple: choose a game and start playing. No login, wallet or payment is required.
 
 1. **Auto-Shooting Runner** — 2D movement, auto-fire action, weapon leveling, responsive fullscreen, three mini-bosses, a final boss, level summaries and endlessly harder stages.
 2. **Pet Matching** — an endless miner-matching puzzle with rising difficulty, hints, reshuffles, music, and one +30 second continue per run.
@@ -16,10 +16,11 @@ The first eight games are now playable and the public front page is intentionall
 6. **NODE TACTICS** — a lightweight tactical roguelite built around 3 AP turns, node control, enemy intent, cards, upgrades and stronger AI pressure.
 7. **PEPEPOW BLOCK DROP** — classic falling-block play plus a Level 1 Relax Mode with animated bombs, keyboard controls and mobile gestures.
 8. **HASH ORBIT: Gravity Run** — chart ten increasingly difficult sectors, collect HASH shards and evade red patrol drones, gravity wells and moving comets before reaching each exit gate. Shields recover when a shard is collected.
+9. **HASH RUSH: Mining Convoy** — escort the crystal convoy through four hostile sectors, choose route upgrades, dodge threats and use Frost Nova while attacks and emergency pulses fire automatically. Includes the supplied `Extraction Perimeter` soundtrack.
 
-All eight games remain browser-first and off-chain. PEPEPOW integration is optional future work and should not be required for core gameplay.
+All nine games remain browser-first and off-chain. PEPEPOW integration is optional future work and should not be required for core gameplay.
 
-Live platform: https://pepepow-game-platform.edisonhuang.chatgpt.site/
+Live platform: https://game.pepepow.net/ (ChatGPT Site: https://pepepow-game-platform.edisonhuang.chatgpt.site/)
 
 ## Architecture
 
@@ -40,7 +41,8 @@ pepepow-game-platform/
 │   │   ├── blockscape-3d/
 │   │   ├── node-tactics/
 │   │   ├── block-drop/
-│   │   └── hash-orbit/
+│   │   ├── hash-orbit/
+│   │   └── hash-rush/               # Hash Rush integrated into the arcade
 │   ├── platform/                    # Cross-game registry/contracts
 │   └── server/
 │       ├── blockchain/
@@ -48,7 +50,8 @@ pepepow-game-platform/
 │       └── db/                      # Persistence contracts/adapters
 ├── public/
 │   ├── games/runner/                # Static Runner served by Next.js
-│   └── games/hash-orbit/            # Static gravity game served by Next.js
+│   ├── games/hash-orbit/            # Static gravity game served by Next.js
+│   └── games/hash-rush/             # Static convoy game + soundtrack
 ├── standalone/
 │   └── runner/                      # Independently hostable Runner
 ├── docs/
@@ -102,7 +105,7 @@ Only server code may call these providers. The browser should use application en
 
 ## Database direction
 
-No database dependency is required for the eight current games. Repository contracts now define the boundary for future scores and payment records.
+No database dependency is required for the nine current games. Repository contracts now define the boundary for future scores and payment records.
 
 For the first server-backed release, prefer SQLite when running on one persistent host. Move to PostgreSQL only when multi-instance deployment, higher write concurrency or operational needs justify it. Game code should not care which adapter is selected.
 

@@ -7,11 +7,14 @@ const games = [
   ["04 Pet & Mine", "Idle Pet & Mining"],
   ["05 Blockscape", "Blockscape 3D"],
   ["06 Tactics", "Node Tactics"],
+  ["07 Block Drop", "PEPEPOW Block Drop"],
+  ["08 Hash Orbit", "HASH ORBIT: Gravity Run"],
+  ["09 Hash Rush", "HASH RUSH: Mining Convoy"],
 ] as const;
 
 test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
-test("smoke: platform and all six games render", async ({ page }) => {
+test("smoke: platform and all nine games render", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "PEPEPOW ARCADE" })).toBeVisible();
   for (const [tab, heading] of games) {
     await page.getByRole("tab", { name: tab }).click();
@@ -67,6 +70,16 @@ test("node tactics: starts, exposes progression actions, and audio", async ({ pa
   await page.getByRole("button", { name: /CORE RUN/ }).click();
   await expect(page.getByRole("button", { name: /COMMIT TURN/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Turn music/ })).toBeVisible();
+});
+
+
+test("hash rush: starts with its background music and exposes a mute control", async ({ page }) => {
+  await page.getByRole("tab", { name: "09 Hash Rush" }).click();
+  const frame = page.frameLocator('iframe[title="HASH RUSH: Mining Convoy"]');
+  await frame.getByRole("button", { name: /START ESCORT/i }).click();
+  await expect(frame.locator("#backgroundMusic")).toHaveJSProperty("paused", false);
+  await frame.getByRole("button", { name: "Toggle sound and music" }).click();
+  await expect(frame.getByRole("button", { name: "Turn sound and music on" })).toBeVisible();
 });
 
 test("existing save keys remain compatible across reloads", async ({ page }) => {

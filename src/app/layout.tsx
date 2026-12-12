@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "PEPEPOW Game Platform",
-  description: "Eight lightweight PEPEPOW browser games for phone and desktop.",
+  description: "Nine lightweight PEPEPOW browser games for phone and desktop.",
   other: {
     "codex-preview": "development",
   },

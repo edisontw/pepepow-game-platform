@@ -9,6 +9,7 @@ import ExplorationGame from "@/games/blockscape-3d/ExplorationGame";
 import CardBattlerGame from "@/games/node-tactics/CardBattlerGame";
 import BlockDropGame from "@/games/block-drop/BlockDropGame";
 import HashOrbitGame from "@/games/hash-orbit/HashOrbitGame";
+import HashRushGame from "@/games/hash-rush/HashRushGame";
 import { trackGameLaunch } from "@/lib/analytics";
 
 const games = [
@@ -20,6 +21,7 @@ const games = [
   { id: "06", analyticsName: "node_tactics", hash: "play-card-battler", title: "Node Tactics", short: "Tactics", genre: "TACTICAL ROGUELITE", time: "8–15 MIN", controls: "TAP / CLICK", component: <CardBattlerGame /> },
   { id: "07", analyticsName: "pepepow_block_drop", hash: "play-block-drop", title: "PEPEPOW Block Drop", short: "Block Drop", genre: "PUZZLE", time: "ENDLESS", controls: "KEYS · SWIPE · TAP", component: <BlockDropGame /> },
   { id: "08", analyticsName: "hash_orbit_gravity_run", hash: "play-hash-orbit", title: "HASH ORBIT: Gravity Run", short: "Hash Orbit", genre: "PHYSICS", time: "10–15 MIN", controls: "TAP · DRAG · ARROWS", component: <HashOrbitGame /> },
+  { id: "09", analyticsName: "hash_rush_mining_convoy", hash: "play-hash-rush", title: "HASH RUSH: Mining Convoy", short: "Hash Rush", genre: "ACTION SURVIVAL", time: "10–15 MIN", controls: "WASD · SPACE · TOUCH", component: <HashRushGame /> },
 ] as const;
 
 const descriptions: Record<string, string> = {
@@ -31,6 +33,7 @@ const descriptions: Record<string, string> = {
   "06": "Build the network. Break the enemy chain. Spend 3 AP to deploy, move, attack and control linked Nodes across six changing objectives, then shape a new build with roguelite upgrades.",
   "07": "Stack classic falling blocks in Classic Mode or stay at Level 1 in Relax Mode, where animated bombs clear a 3×3 blast area and the three columns above it. Play with keyboard, touch gestures or mobile controls.",
   "08": "Clear ten sectors of increasing difficulty. Plot short flights around red patrol drones, moving comets and gravity wells to collect every crystal and reach the exit gate. Shields return when you collect a crystal.",
+  "09": "Escort the crystal convoy through four hostile sectors. Move to dodge threats, collect ore, choose route upgrades and use Frost Nova while attacks and emergency pulses fire automatically.",
 };
 
 export default function ArcadeSwitcher() {
@@ -44,7 +47,7 @@ export default function ArcadeSwitcher() {
       trackGameLaunch(games[index].analyticsName, window.location.hostname);
     }
     requestAnimationFrame(() => {
-      (games[index].id === "08" ? document.querySelector(".hashorbit-shell") : document.getElementById("play"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      (games[index].id === "08" || games[index].id === "09" ? document.querySelector(".hashorbit-shell") : document.getElementById("play"))?.scrollIntoView({ behavior: "smooth", block: "start" });
       document.getElementById(`arcade-tab-${games[index].id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     });
   }, []);
@@ -79,7 +82,7 @@ export default function ArcadeSwitcher() {
   return (
     <section className="arcade-stage section" id="play" aria-label="PEPEPOW Arcade player">
       <div className="arcade-switcher">
-        <div className="arcade-switcher-label"><span>NOW PLAYING</span><strong>{game.id} / 08</strong></div>
+        <div className="arcade-switcher-label"><span>NOW PLAYING</span><strong>{game.id} / {String(games.length).padStart(2, "0")}</strong></div>
         <div className="arcade-tabs" role="tablist" aria-label="Choose a game">
           {games.map((entry, index) => (
             <button

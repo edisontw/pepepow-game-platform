@@ -1,4 +1,4 @@
-@media(min-width:901px){.arcade-tabs{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:901px){.arcade-tabs{grid-template-columns:repeat(9,1fr)}}
 /* Game 08 — HASH ORBIT: Gravity Run */
 .hashorbit-shell{scroll-margin-top:76px;max-width:1120px;margin:0 auto;background:#050913;color:#f3f6ff;border:2px solid #111;box-shadow:15px 15px 0 #63e7ff;line-height:normal;position:relative;overflow:hidden}
 .hashorbit-topbar{height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #31425c;background:#09101e}
