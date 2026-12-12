@@ -1,46 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050913">
-  <meta name="description" content="Slingshot a miner pod through gravity wells, collect HASH shards and reach the exit gate.">
-  <title>HASH ORBIT: Gravity Run</title>
-  <link rel="stylesheet" href="./game.css">
-</head>
-<body>
-  <main class="orbit-game" id="orbit-game">
-    <header class="orbit-hud" aria-label="Run status">
-      <div class="orbit-stat orbit-sector"><small>SECTOR</small><strong id="sector-value">01 / 06</strong></div>
-      <div class="orbit-stat"><small>HASH SHARDS</small><strong id="shards-value">0 / 3</strong></div>
-      <div class="orbit-stat"><small>FLIGHTS</small><strong id="flights-value">0</strong></div>
-      <div class="orbit-stat orbit-best"><small>BEST</small><strong id="best-value">01</strong></div>
-    </header>
-
-    <section class="orbit-board" aria-label="Gravity slingshot game">
-      <canvas id="orbit-canvas" aria-label="Game field. Drag the miner pod backwards and release to launch."></canvas>
-      <div class="orbit-overlay" id="orbit-overlay" hidden>
-        <div class="orbit-overlay-card">
-          <span class="orbit-kicker" id="overlay-kicker">SECTOR CLEAR</span>
-          <h1 id="overlay-title">NICE ORBIT!</h1>
-          <p id="overlay-copy">All HASH shards secured.</p>
-          <button class="orbit-button orbit-primary" id="overlay-action" type="button">NEXT SECTOR</button>
-        </div>
-      </div>
-      <div class="orbit-live" id="orbit-live" aria-live="polite"></div>
-    </section>
-
-    <section class="orbit-controlbar" aria-label="Game controls">
-      <p><strong>DRAG BACK</strong> from the pod, then release. Arrow keys aim; <kbd>SPACE</kbd> launches.</p>
-      <div class="orbit-buttons">
-        <button class="orbit-button orbit-launch" id="launch-button" type="button">LAUNCH <span>↗</span></button>
-        <button class="orbit-button orbit-reset" id="reset-button" type="button">RESTART <span>↻</span></button>
-      </div>
-    </section>
-
-    <nav class="orbit-sectors" id="sector-track" aria-label="Unlocked sectors"></nav>
-    <footer class="orbit-footnote"><span>GRAVITY IS YOUR ENGINE</span><span>NO WALLET · NO PURCHASE · JUST PLAY</span></footer>
-  </main>
-  <script src="./game.js" defer></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hash Orbit · Gravity Run</title><link rel="stylesheet" href="./game.css">
+</head><body>
+<header>
+<div>Sector<strong id="level"></strong></div>
+<div>Crystals<strong id="count"></strong></div>
+<div>Flights<strong id="shots"></strong></div>
+<button id="music" aria-label="Toggle music" title="Curve of the Horizon">♫ On</button>
+</header>
+<main><canvas tabindex="0" aria-label="Tap a crystal to fly. Drag back to aim, or use arrows and Space."></canvas>
+<section hidden><strong id="result"></strong><span id="score"></span><button id="next">Next sector →</button></section></main>
+<p role="status"></p>
+<footer><button id="reset">↺ Retry</button><button id="hint">Hint</button><button id="go">Launch</button></footer>
+<nav aria-label="Sectors"></nav>
+<audio loop preload="none" src="./horizon.mp3"></audio>
+<script src="./game.js"></script></body></html>

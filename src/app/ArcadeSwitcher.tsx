@@ -19,7 +19,7 @@ const games = [
   { id: "05", analyticsName: "blockscape_3d", hash: "play-3d-world", title: "Blockscape 3D", short: "Blockscape", genre: "EXPLORE", time: "5–10 MIN", controls: "WASD · ARROWS", component: <ExplorationGame /> },
   { id: "06", analyticsName: "node_tactics", hash: "play-card-battler", title: "Node Tactics", short: "Tactics", genre: "TACTICAL ROGUELITE", time: "8–15 MIN", controls: "TAP / CLICK", component: <CardBattlerGame /> },
   { id: "07", analyticsName: "pepepow_block_drop", hash: "play-block-drop", title: "PEPEPOW Block Drop", short: "Block Drop", genre: "PUZZLE", time: "ENDLESS", controls: "KEYS · SWIPE · TAP", component: <BlockDropGame /> },
-  { id: "08", analyticsName: "hash_orbit_gravity_run", hash: "play-hash-orbit", title: "HASH ORBIT: Gravity Run", short: "Hash Orbit", genre: "PHYSICS", time: "5–10 MIN", controls: "DRAG · ARROWS · SPACE", component: <HashOrbitGame /> },
+  { id: "08", analyticsName: "hash_orbit_gravity_run", hash: "play-hash-orbit", title: "HASH ORBIT: Gravity Run", short: "Hash Orbit", genre: "PHYSICS", time: "5–10 MIN", controls: "TAP · DRAG · SPACE", component: <HashOrbitGame /> },
 ] as const;
 
 const descriptions: Record<string, string> = {
@@ -30,7 +30,7 @@ const descriptions: Record<string, string> = {
   "05": "Explore five distinct PEPEPOW zones in an endless run. Recover relics, evade three ghost types, use Pulse Cores and choose an upgrade after every Node Gate.",
   "06": "Build the network. Break the enemy chain. Spend 3 AP to deploy, move, attack and control linked Nodes across six changing objectives, then shape a new build with roguelite upgrades.",
   "07": "Stack classic falling blocks in Classic Mode or stay at Level 1 in Relax Mode, where animated bombs clear a 3×3 blast area and the three columns above it. Play with keyboard, touch gestures or mobile controls.",
-  "08": "Slingshot a miner pod through six gravity-bending sectors. Collect every HASH shard, steer around moving comets and reach the exit gate. Drag on touch screens or use arrow keys and Space; progress saves only in this browser.",
+  "08": "Tap green crystals to collect them, then fly to the blue gate. Pull back anywhere to plan a trick shot. Find a shortcut through six sectors and beat your best flight count.",
 };
 
 export default function ArcadeSwitcher() {
@@ -44,7 +44,7 @@ export default function ArcadeSwitcher() {
       trackGameLaunch(games[index].analyticsName, window.location.hostname);
     }
     requestAnimationFrame(() => {
-      document.getElementById("play")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      (games[index].id === "08" ? document.querySelector(".hashorbit-shell") : document.getElementById("play"))?.scrollIntoView({ behavior: "smooth", block: "start" });
       document.getElementById(`arcade-tab-${games[index].id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     });
   }, []);
