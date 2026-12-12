@@ -15,7 +15,7 @@ The first eight games are now playable and the public front page is intentionall
 5. **BLOCKSCAPE 3D** — first-person exploration across multiple zones with relics, ghosts, close-range combat, upgrades, a minimap and touch controls.
 6. **NODE TACTICS** — a lightweight tactical roguelite built around 3 AP turns, node control, enemy intent, cards, upgrades and stronger AI pressure.
 7. **PEPEPOW BLOCK DROP** — classic falling-block play plus a Level 1 Relax Mode with animated bombs, keyboard controls and mobile gestures.
-8. **HASH ORBIT: Gravity Run** — slingshot a miner pod through six gravity-bending sectors, collect HASH shards, avoid comets and reach each exit gate.
+8. **HASH ORBIT: Gravity Run** — chart ten increasingly difficult sectors, collect HASH shards and evade red patrol drones, gravity wells and moving comets before reaching each exit gate. Shields recover when a shard is collected.
 
 All eight games remain browser-first and off-chain. PEPEPOW integration is optional future work and should not be required for core gameplay.
 
